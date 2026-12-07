@@ -24,6 +24,10 @@ Take an odd u ≥ 5 and an even v ≥ 6 with no common factor. Start Ulam's rule
   - `lean/README.md` says what it does not cover.
   - It uses core Lean only, with no libraries. `lake build` in that folder runs it, and it prints the axioms each theorem uses.
 
+## Other copies
+
+- Zenodo, deposited 7 December 2026: DOI [10.5281/zenodo.24944387](https://doi.org/10.5281/zenodo.24944387) (every version: [10.5281/zenodo.24944386](https://doi.org/10.5281/zenodo.24944386)). Its `finch_6_7_note.pdf` is byte-identical to the file here, and its zip archive holds this repository at the commit ec38b18.
+
 ## How this note was checked
 
 The note's section 'Use of AI tools' says how its proofs were checked. These checks were added on 7 December 2026.
