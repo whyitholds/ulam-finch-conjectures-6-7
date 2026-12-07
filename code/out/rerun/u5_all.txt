@@ -1,0 +1,7 @@
+u=5: 118 even v in [6,300] coprime to 5; failures: 0
+control u=5 v=2: (E<) True; E_last=40 term False
+control u=5 v=4: (E<) True; E_last=60 term False
+control u=3 v=8: (E<) False (extra [38, 54])
+control u=3 v=40: (E<) False (extra [166, 246])
+control u=3 v=44: (E<) False (extra [182, 270])
+mutant KS (no (i,1) family) at v=22: strip_bad = 20

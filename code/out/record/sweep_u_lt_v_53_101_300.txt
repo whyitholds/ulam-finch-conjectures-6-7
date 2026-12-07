@@ -1,0 +1,26 @@
+u=53: 122 pairs, 0 failing, v in (53, 300], 3s
+u=55: 89 pairs, 0 failing, v in (55, 300], 3s
+u=57: 77 pairs, 0 failing, v in (57, 300], 2s
+u=59: 119 pairs, 0 failing, v in (59, 300], 4s
+u=61: 118 pairs, 0 failing, v in (61, 300], 5s
+u=63: 68 pairs, 0 failing, v in (63, 300], 3s
+u=65: 87 pairs, 0 failing, v in (65, 300], 4s
+u=67: 115 pairs, 0 failing, v in (67, 300], 5s
+u=69: 74 pairs, 0 failing, v in (69, 300], 3s
+u=71: 113 pairs, 0 failing, v in (71, 300], 6s
+u=73: 112 pairs, 0 failing, v in (73, 300], 6s
+u=75: 60 pairs, 0 failing, v in (75, 300], 3s
+u=77: 87 pairs, 0 failing, v in (77, 300], 5s
+u=79: 110 pairs, 0 failing, v in (79, 300], 6s
+u=81: 73 pairs, 0 failing, v in (81, 300], 5s
+u=83: 108 pairs, 0 failing, v in (83, 300], 7s
+u=85: 81 pairs, 0 failing, v in (85, 300], 5s
+u=87: 68 pairs, 0 failing, v in (87, 300], 5s
+u=89: 105 pairs, 0 failing, v in (89, 300], 8s
+u=91: 83 pairs, 0 failing, v in (91, 300], 6s
+u=93: 67 pairs, 0 failing, v in (93, 300], 5s
+u=95: 78 pairs, 0 failing, v in (95, 300], 6s
+u=97: 101 pairs, 0 failing, v in (97, 300], 9s
+u=99: 61 pairs, 0 failing, v in (99, 300], 5s
+u=101: 99 pairs, 0 failing, v in (101, 300], 9s
+TOTAL 2275 pairs, 0 failing

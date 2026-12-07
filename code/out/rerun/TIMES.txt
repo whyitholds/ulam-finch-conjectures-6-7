@@ -1,0 +1,21 @@
+sweep_u_lt_v_5_51_500 91 s   [python3 -B sweep_u_lt_v.py sweep 5 51 500]
+sweep_u_lt_v_53_101_300 106 s   [python3 -B sweep_u_lt_v.py sweep 53 101 300]
+sweep_first_lt_7_151 11 s   [python3 -B sweep_first.py sweep 7 151 lt 0]
+sweep_first_smallv_701 17 s   [python3 -B sweep_first.py smallv 6,8,10,12 701]
+sweep_first_gt_5_61_200 6 s   [python3 -B sweep_first.py sweep 5 61 gt 200]
+second_a_main 8 s   [python3 -B second_a.py main]
+second_a_ext 104 s   [python3 -B second_a.py ext]
+second_a_big 2 s   [python3 -B second_a.py big]
+second_a_u3 0 s   [python3 -B second_a.py u3]
+second_b_gt 8 s   [python3 -B second_b.py gt 5 41]
+second_b_lt 2 s   [python3 -B second_b.py lt 5 61]
+second_b_smallv 10 s   [python3 -B second_b.py smallv 6,8,10 301]
+lattice_fit 0 s   [python3 -B lattice.py fit 5 21 60]
+lattice_blind 0 s   [python3 -B lattice.py blind 23 41 60]
+lattice_second 1 s   [python3 -B lattice_second.py]
+u5_all 8 s   [python3 -B u5_all.py]
+second_b_distinct 0 s   [python3 -B -c 
+import math
+A={(u,v) for u in range(5,62,2) for v in range(6,u,2) if math.gcd(u,v)==1}
+B={(u,v) for v in (6,8,10) for u in range(5,302,2) if u>v and math.gcd(u,v)==1}
+print('lt', len(A), 'smallv', len(B), 'shared', len(A&B), 'distinct', len(A|B))]

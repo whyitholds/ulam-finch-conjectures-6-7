@@ -1,0 +1,21 @@
+u=5 pairs=10 failing=0
+u=7 pairs=15 failing=0
+u=9 pairs=15 failing=0
+u=11 pairs=25 failing=0
+u=13 pairs=30 failing=0
+u=15 pairs=20 failing=0
+u=17 pairs=40 failing=0
+u=19 pairs=45 failing=0
+u=21 pairs=30 failing=0
+u=23 pairs=55 failing=0
+u=25 pairs=50 failing=0
+u=27 pairs=45 failing=0
+u=29 pairs=70 failing=0
+u=31 pairs=75 failing=0
+u=33 pairs=50 failing=0
+u=35 pairs=60 failing=0
+u=37 pairs=90 failing=0
+u=39 pairs=60 failing=0
+u=41 pairs=100 failing=0
+MAIN TOTAL pairs=885 failing=0
+python3 -I check.py main  7.01s user 2.82s system 89% cpu 10.942 total

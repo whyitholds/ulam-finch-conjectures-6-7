@@ -1,0 +1,25 @@
+u=5: 198 pairs, 0 failing, v in (5, 500], 0s
+u=7: 212 pairs, 0 failing, v in (7, 500], 1s
+u=9: 164 pairs, 0 failing, v in (9, 500], 1s
+u=11: 223 pairs, 0 failing, v in (11, 500], 1s
+u=13: 225 pairs, 0 failing, v in (13, 500], 2s
+u=15: 129 pairs, 0 failing, v in (15, 500], 1s
+u=17: 228 pairs, 0 failing, v in (17, 500], 2s
+u=19: 228 pairs, 0 failing, v in (19, 500], 2s
+u=21: 137 pairs, 0 failing, v in (21, 500], 2s
+u=23: 229 pairs, 0 failing, v in (23, 500], 3s
+u=25: 190 pairs, 0 failing, v in (25, 500], 3s
+u=27: 158 pairs, 0 failing, v in (27, 500], 3s
+u=29: 228 pairs, 0 failing, v in (29, 500], 4s
+u=31: 227 pairs, 0 failing, v in (31, 500], 5s
+u=33: 142 pairs, 0 failing, v in (33, 500], 3s
+u=35: 160 pairs, 0 failing, v in (35, 500], 4s
+u=37: 226 pairs, 0 failing, v in (37, 500], 6s
+u=39: 142 pairs, 0 failing, v in (39, 500], 4s
+u=41: 224 pairs, 0 failing, v in (41, 500], 7s
+u=43: 224 pairs, 0 failing, v in (43, 500], 8s
+u=45: 121 pairs, 0 failing, v in (45, 500], 5s
+u=47: 222 pairs, 0 failing, v in (47, 500], 9s
+u=49: 194 pairs, 0 failing, v in (49, 500], 8s
+u=51: 141 pairs, 0 failing, v in (51, 500], 7s
+TOTAL 4572 pairs, 0 failing

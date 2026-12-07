@@ -1,0 +1,361 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fconj}{Conjecture}
+\newtheorem{maintheorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\Ok}[1]{O_{#1}}
+\newcommand{\rb}[2]{#1{:}#2}
+
+\title[Finch's Conjectures 6 and 7 below $u(2v+4)$]{Finch's Conjectures 6 and 7 below $u(2v+4)$,\\ and a countdown at the largest predicted even term}
+
+\author{Andrei Shostka}
+\address{Independent Researcher, Novi Sad, Serbia. ORCID 0009-0005-3524-6136}
+
+\subjclass[2020]{Primary 11B13; Secondary 11B83}
+\keywords{Ulam sequence, $1$-additive sequence, even terms, representation counts}
+
+\date{7 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For coprime positive integers $a<b$, the $1$-additive (Ulam) sequence $U(a,b)$ starts with $a,b$ and continues with every integer that has exactly one representation as a sum of two distinct earlier terms. Let $u\ge5$ be odd and $v\ge6$ even with $\gcd(u,v)=1$, and let $U$ be the Ulam sequence whose two initial terms are $u$ and $v$, in either order. We prove by hand that the even terms of $U$ below $u(2v+4)$ are exactly the numbers $v+2uq$ with $0\le q\le v/2$, and that $u(2v+4)$ is a term. For $u<v$ this is the part below $u(2v+4)$ of Finch's Conjecture~7, which he states for $u\ge7$; for $v<u$ it is the corresponding part of his Conjecture~6. The even terms up to $uv$, and the term $v+uv$, are due to Kuca. For $u\equiv1\pmod4$, for $u\in\{7,9,11,13\}$ with $v>u$, and for $U(6,b)$ with $b=13,17,19,23$, the statement was obtained independently by S.~Funayama, in preprints, by arguments that rely on computation. We also determine the number $r(n)$ of representations of $n$ as a sum of two distinct terms for every integer $n=u(2v+4)-2vk-2ul$ with $0\le k<u$ and $0\le l\le v+1$. Along the step $2v$ these numbers count down to the term $u(2v+4)$: $r(u(2v+4)-2vk)=\min(k+1,u-k)+[k=u-1]$, where $[k=u-1]$ equals $1$ if $k=u-1$ and $0$ otherwise. Along the step $2u$ they take the value $1$, then $(u-1)/2$, then $(u+1)/2$ for $v/2$ steps, and then $0$. For $u=5$, in every case computed, the even terms reappear at $19v+10$.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+\subsection{Ulam sequences and Finch's conjectures}
+For coprime integers $0<a<b$ the \emph{$1$-additive sequence} or \emph{Ulam sequence} $U(a,b)$ is the increasing sequence whose first two terms are $a$ and $b$ and whose every further term is the least integer greater than the previous term that has exactly one representation as a sum of two distinct earlier terms. For an integer $n$ we write
+\[
+r(n)=\#\{\{x,y\}: x\ne y,\ x,y\in U(a,b),\ x+y=n\};
+\]
+then an integer $n>b$ is a term if and only if $r(n)=1$. Ulam introduced $U(1,2)$ \cite[p.~ix]{Ulam1964} (as cited in \cite{Finch1992EM}); Queneau \cite{Queneau1972} studied more general additive rules.
+
+Finch observed that a $1$-additive sequence with finitely many even terms is \emph{regular}, that is, its sequence of differences is eventually periodic \cite{Finch1991FQ,Finch1992JCTA,Finch1992EM}. He also conjectured exactly which initial pairs give finitely many even terms \cite[Conjecture~1, p.~58]{Finch1992EM}; among them are the pairs $(u,v)$ with even $u\ge6$, and the pairs $(u,v)$ with odd $u\ge7$ and even $v$ (Finch always assumes $\gcd(u,v)=1$ and $u<v$ \cite[p.~58]{Finch1992EM}). For these two cases he predicted the even terms themselves \cite[p.~61]{Finch1992EM}:
+
+\setcounter{fconj}{5}
+\begin{fconj}[Finch {\cite[\S6, p.~61]{Finch1992EM}}]\label{conj6}
+The sequence $(u,v)$, for even $u\ge6$, has $2+\tfrac12u$ even terms, namely, $u+2pv$ for $0\le p\le\tfrac12u$ and $(2u+4)v$.
+\end{fconj}
+
+\begin{fconj}[Finch {\cite[\S7, p.~61]{Finch1992EM}}]\label{conj7}
+The sequence $(u,v)$, for odd $u\ge7$ and even $v$, has $2+\tfrac12v$ even terms, namely, $2qu+v$ for $0\le q\le\tfrac12v$ and $u(2v+4)$.
+\end{fconj}
+
+In Conjecture~\ref{conj6} the even initial term is the smaller one. To treat both conjectures at once we use, from now on, a notation in which the letters refer to parity and not to size.
+
+\emph{Notation.} Throughout, $u$ is odd, $v$ is even, $\gcd(u,v)=1$, and
+\[
+U=U(\min(u,v),\max(u,v))
+\]
+is the Ulam sequence with initial terms $u$ and $v$. We put $V=v/2$,
+\[
+e_q=v+2uq\quad(0\le q\le V),\qquad E=u(2v+4),\qquad \E(u,v)=\{e_0,e_1,\dots,e_V\}\cup\{E\}.
+\]
+Thus $e_0=v$, $e_V=v+uv$, and $E$ is the largest element of $\E(u,v)$. With the letters translated (Finch's even $u$ is our $v$ and his odd $v$ is our $u$), Conjecture~\ref{conj6} predicts the same set $\E(u,v)$ as Conjecture~\ref{conj7}: both assert that the even terms of $U$ are exactly the elements of $\E(u,v)$, Conjecture~\ref{conj7} for $7\le u<v$ and Conjecture~\ref{conj6} for $6\le v<u$. We split this assertion into two parts. The \emph{lower half} says that the even terms of $U$ below $E$ are exactly $e_0,\dots,e_V$ and that $E$ is a term; the \emph{upper half} says that $U$ has no even term above $E$. We write $[\,\cdot\,]$ for the Iverson bracket, which equals $1$ if the statement in the brackets holds and $0$ otherwise.
+
+\subsection{Results}
+
+\begin{maintheorem}\label{thm:main}
+Let $u\ge5$ be odd and $v\ge6$ even with $\gcd(u,v)=1$, and let $U$, $e_q$ and $E=u(2v+4)$ be as above; the initial terms may be in either order.
+\begin{enumerate}
+\item[(i)] The even terms of $U$ below $E$ are exactly $e_q=v+2uq$, $0\le q\le v/2$, and $E$ is a term of $U$.
+\item[(ii)] For $0\le k\le u-1$,
+\[
+r(E-2vk)=\min(k+1,\,u-k)+[k=u-1],
+\]
+and the representations are listed in Theorem~\ref{thm:countdown}.
+\item[(iii)] For $0\le k\le v+1$,
+\[
+r(E-2uk)=\begin{cases}1,&k=0,\\ (u-1)/2,&k=1,\\ (u+1)/2,&2\le k\le v/2+1,\\ 0,&v/2+2\le k\le v+1.\end{cases}
+\]
+\end{enumerate}
+\end{maintheorem}
+
+For $u<v$, part (i) is the lower half of Conjecture~\ref{conj7}; it also holds for $u=5$, a case that Finch excludes, as Funayama observes for his result \cite[\S7, (3)]{FunayamaRecurrence}, and in which the upper half fails (Remark~\ref{rem:u5}). For $v<u$ (which forces $u\ge7$), part (i) is the lower half of Conjecture~\ref{conj6}. Kuca \cite{Kuca2018} showed, for every odd $u$, that the numbers $e_0,\dots,e_{V-1}$ are terms of $U$, that every even term of $U$ up to $uv$ is one of them, and that $e_V=v+uv$ is a term (\S\ref{sec:prior}). What part (i) adds is therefore that every even term of $U$ below $E$ is one of $e_0,\dots,e_V$, and that $E$ is a term. This is new as a theorem for $u\equiv3\pmod4$, $u\ge15$, apart from $U(6,19)$ and $U(6,23)$; Funayama also reports, without proof, computations from the definition for $146$ pairs with $v\in\{6,8,10,12\}$ and $v<u\le101$, among them pairs with $u\equiv3\pmod4$, in which the even terms up to $E$ are the predicted ones \cite[\S6]{FunayamaRecurrence}. For $u\equiv1\pmod4$, for $u\in\{7,9,11,13\}$ with $v>u$, and for $U(6,b)$ with $b=13,17,19,23$, it was obtained independently by Funayama by proofs that rely on computation, in three preprints that he presents as not yet checked by a human expert, two of them as proof attempts (they are listed in \S\ref{sec:prior}); there what part (i) adds is a proof with no computation. Part (i) fails for $u=3$, for every even $v>3$ coprime to $3$ (Remark~\ref{rem:u3}).
+
+Part (ii) says that the counts $r(E-2vk)$, $k=0,1,\dots,(u-1)/2$, are $1,2,\dots,(u+1)/2$. Read towards $E$, they decrease by one at each step $2v$: the term $E$ ends a \emph{countdown} of length $(u+1)/2$, independent of $v$. The earlier even terms, by contrast, are isolated along the step $2v$ (Proposition~\ref{prop:earlier}). Parts (ii) and (iii) are the two axes of a single formula for the counts on a lattice of integers around $E$:
+
+\begin{maintheorem}\label{thm:lattice}
+Let $u,v$ be as in Theorem~\ref{thm:main}, in either order, and let $\rho(k,l)=r(E-2vk-2ul)$. For $0\le k\le u-1$ and $0\le l\le v+1$,
+\[
+\rho(k,l)=\begin{cases}\min(k+1,\,u-k)+[k=u-1],&l=0,\\[2pt] \min\bigl(\tfrac{u-1}{2},\,u-k\bigr)+[k=u-1],&l=1,\\[2pt] \max\bigl(0,\,\tfrac{u+1}{2}-k\bigr),&2\le l\le v/2+1,\\[2pt] 0,&v/2+2\le l\le v+1.\end{cases}
+\]
+\end{maintheorem}
+
+The proofs of Theorems~\ref{thm:main} and~\ref{thm:lattice} are by hand (Sections~\ref{sec:frame}--\ref{sec:counts}). Write every term of $U$ as $n=ui+jv$ with $0\le i<v$ and $j\ge0$, and call $j$ the \emph{row} of $n$. The rows $0,\dots,u$ are given by the Ulam set of Kravitz and Steinerberger \cite{KS2018} (Lemma~\ref{lem:strip}), the rows $u+1,\dots,2u$ are determined explicitly (Lemma~\ref{lem:rowsgen}), and the even integers below $E$ in higher rows are excluded by exhibiting at least two representations of each (Lemma~\ref{lem:above}). Every representation counted in Theorem~\ref{thm:lattice} has both summands in the rows $0,\dots,2u$, so the counts follow from the first two lemmas alone. None of these arguments compares $u$ with $v$.
+
+What remains of Conjectures~\ref{conj6} and~\ref{conj7} after Theorem~\ref{thm:main} is the upper half, which we do not prove. Beyond the individual pairs of \S\ref{sec:prior}, the pairs with $u\in\{7,9,11\}$ and $v>u$ \cite[Thms.~3 and~8]{FunayamaCrystal}, and the pairs $U(6,b)$ with $b=13,17,19,23$ \cite[Prop.~7]{FunayamaU4v}, for which Funayama proves the full conjectures with computation, the upper half is open, among others for $u=13$, $v>u$, where he proves the lower half \cite[Thm.~7(b)]{FunayamaCrystal}; for $u=5$ it fails. We say nothing about the even initial terms $2$ and $4$, nor about initial terms of the same parity.
+
+\subsection{Prior work and what is new}\label{sec:prior}
+\emph{The even initial terms $2$ and $4$.} For these the even terms have been determined for whole families. Schmerl and Spiegel \cite{SchmerlSpiegel1994} proved that $U(2,v)$, for odd $v\ge5$, has exactly the two even terms $2$ and $2v+2$, as conjectured in \cite{Finch1992JCTA}; Cassaigne and Finch \cite{CassaigneFinch1995} proved that $U(4,v)$, for $v\equiv1\pmod4$, has exactly three even terms. In \cite[\S6]{CassaigneFinch1995} the even-term count of Conjecture~\ref{conj7} for $u=7$ is assumed, not proved.
+
+\emph{The rows below $u$.} Kravitz and Steinerberger \cite[Thm.~1]{KS2018} determined the Ulam set generated by two non-parallel vectors in $\mathbb R^2_{\ge0}$ (quoted before Lemma~\ref{lem:strip}). Kuca \cite[\S5]{Kuca2018} maps $U(a,b)$, $a<b$ coprime, to $\Z^2/\Z(-b,a)$ by a Freiman homomorphism of order $2$, which identifies the terms in a box with the points of that Ulam set \cite[Lemma~5.5]{Kuca2018} (with \cite[Lemma~5.4]{Kuca2018} for the points on the axes); in our coordinates this box consists of the rows $0\le j<u$, in either order of the initial terms. From this he deduces that the numbers $e_0,\dots,e_{V-1}$ are terms of $U$ and that every even term of $U$ up to $uv$ is one of them \cite[Thm.~5.4]{Kuca2018} (the first bullet of that theorem applies when the even initial term is the smaller one, the second when it is the larger); he also shows that $e_V=v+uv$ is a term \cite[Lemma~5.6]{Kuca2018}. He restates Finch's predicted even sets as his Conjecture~5.1.
+
+\emph{Individual pairs.} Hinman, Kuca, Schlesinger and Sheydvasser \cite[Thm.~3.1, Cor.~3.2]{HKSS2019Involve} (stated in their introduction as Thm.~1.4; in arXiv v1: Thm.~4.1, Cor.~4.1 and Thm.~1.2) prove by computer that $U(a,b)$ is regular for exactly $27$ pairs $(a,b)$, by showing that $U(a,b)$ has no even term in $[2l,\infty)$ for an explicit $l$. These are the $16$ pairs with the odd initial term first, $(7,8)$, $(7,10)$, $(7,12)$, $(7,16)$, $(7,18)$, $(7,20)$, $(9,10)$, $(9,14)$, $(9,16)$, $(9,20)$, $(11,12)$, $(11,14)$, $(11,16)$, $(11,18)$, $(11,20)$, $(13,14)$, and the $11$ pairs with the even initial term first, $(4,11)$, $(4,19)$, $(6,7)$, $(6,11)$, $(8,9)$, $(8,11)$, $(10,11)$, $(10,13)$, $(10,17)$, $(12,13)$, $(12,17)$; nine of the latter have even initial term at least $6$. For each of the $25$ pairs with even initial term at least $6$, their $l$ satisfies $2l=E+2$ with $E=u(2v+4)$; so for these pairs their theorem, together with Theorem~\ref{thm:main}(i), proves the full Conjecture~\ref{conj7} (for the pairs with the odd initial term first) or Conjecture~\ref{conj6} (for those with the even initial term first). They also note \cite[p.~523]{HKSS2019Involve} that a rigidity phenomenon for $U(a,b)$ as $b$ grows \cite{HKSS2019JNT} would suggest a route to whole families.
+
+\emph{Funayama's preprints.} Independently of this work, S.~Funayama posted on Zenodo (November 2026) three preprints \cite{FunayamaU4v,FunayamaCrystal,FunayamaRecurrence}. They contain proofs of Theorem~\ref{thm:main}(i): for $u\equiv1\pmod4$, every even $v\ge6$ and both orders of the initial terms \cite[Thm.~17]{FunayamaRecurrence}, with a proof that rests on a computer-verified description of the odd terms \cite[Thm.~1 and Prop.~8]{FunayamaRecurrence}, and, computer-assisted, for $u\in\{7,9,11,13\}$ and $v>u$ \cite[Thm.~7(b)]{FunayamaCrystal}; he also proves, with results that depend on computer calculations, the full Conjecture~\ref{conj6} for $U(6,b)$, $b=13,17,19,23$ \cite[Prop.~7]{FunayamaU4v}. For $u\equiv1\pmod4$ the ingredients of both counts of Theorem~\ref{thm:main}, (ii) and (iii), are in his formula~(3) of \S5.2 and his Lemmas~19 and~20, which rest on it, where neither law is stated; he writes the values of (ii) only at the two ends, $k=0$ and $k=u-1$. For $u=5$ and $v=8$ he lists $162=19v+10$ as the next even term after $E=100$ \cite[\S7, (3)]{FunayamaRecurrence}; Remark~\ref{rem:u5} observes this term for $118$ values of $v$. The proofs here use no computation: this note proves Theorem~\ref{thm:main} for every odd $u\ge5$, in particular for $u\equiv3\pmod4$, and states the counts of Theorems~\ref{thm:main} and~\ref{thm:lattice}.
+
+\emph{What is new in this note.} Relative to these results, this note adds the following, for every odd $u\ge5$ and every even $v\ge6$ coprime to $u$, in either order of the initial terms; all proofs are by hand.
+\begin{enumerate}
+\item[(a)] The rows $u,\dots,2u$ of $U$ (Lemmas~\ref{lem:strip} and~\ref{lem:rowsgen}); the rows $0,\dots,u-1$ are due to Kuca. For $u\equiv1\pmod4$ these rows overlap Funayama's description of the odd terms below $u(2v+5)$, in other coordinates \cite[Lemma~18 and Thm.~17]{FunayamaRecurrence}; neither result contains the other. They also overlap his descriptions of the odd part for $u=2^k-1$, proved by hand \cite[Thm.~2]{FunayamaRecurrence}, and for $u\in\{7,9,11,13\}$, $v>u$, computer-assisted \cite[Thms.~6 and~7(a),(c)]{FunayamaCrystal}.
+\item[(b)] Every even term of $U$ below $E$ is one of $e_0,\dots,e_V$, and $E$ is a term (Theorem~\ref{thm:main}(i)). Together with Kuca's results this is the lower half of Conjectures~\ref{conj6} and~\ref{conj7}. It is new as a theorem for $u\equiv3\pmod4$, $u\ge15$, apart from $U(6,19)$ and $U(6,23)$; for $u\equiv1\pmod4$, for $u\in\{7,9,11,13\}$ with $v>u$, and for $U(6,b)$ with $b=13,17,19,23$, it was obtained independently by Funayama by proofs that rely on computation, and there the contribution of this note is a proof with no computation.
+\item[(c)] The numbers of representations around $E$: the countdown along the step $2v$, as a stated law with its representations (Theorem~\ref{thm:main}(ii)) and the law along the step $2u$ (Theorem~\ref{thm:main}(iii)), for $u\equiv1\pmod4$ both with their ingredients in \cite[\S5.2, (3), and Lemmas~19 and~20]{FunayamaRecurrence}, where neither law is stated, as recalled above; and the formula on the whole lattice (Theorem~\ref{thm:lattice}).
+\end{enumerate}
+
+\emph{Sources read.} We read \cite{Finch1992EM} (\S\S2, 6, 7 in full), \cite{CassaigneFinch1995} (pp.~49--51 and 60), \cite{Kuca2018} (\S5 in full), \cite{HKSS2019JNT} (\S\S1, 4), \cite{HKSS2019Involve} (\S\S1, 3) and \cite{KS2018} (Thm.~1 and its proof; we cite \cite{Kuca2018} and \cite{KS2018} by the numbering of their arXiv versions); none of them states a representation count at $u(2v+4)$. We also read the three preprints of Funayama \cite{FunayamaU4v,FunayamaCrystal,FunayamaRecurrence} in full; for $u\equiv1\pmod4$, the count $r(u(2v+4))=1$, with its representation, is in \cite[Thm.~17 and Lemma~20]{FunayamaRecurrence}. To our knowledge, the law of Theorem~\ref{thm:main}(iii) has not been stated before. For the even initial terms $2$ and $4$ we also consulted \cite{Finch1991FQ,Finch1992JCTA,SchmerlSpiegel1994}.
+
+%======================================================================
+\section{Coordinates, two types of representations, and the rows $0$ to $u$}\label{sec:frame}
+%======================================================================
+Let $u$ be odd and $v$ even with $\gcd(u,v)=1$; the initial terms $u$ and $v$ of $U$ may be in either order. The terms of $U$ lie in the additive semigroup generated by $u$ and $v$. Every integer can be written uniquely as $n=ui+jv$ with $0\le i<v$ and $j\in\Z$; here $i$ is the residue of $nu^{-1}$ modulo $v$. The integer $n$ lies in the semigroup if and only if $j\ge0$: if $n=au+bv$ with $a,b\ge0$, and $a=i+sv$ with $0\le i<v$, then $n=ui+(b+us)v$. We identify $n$ with the point $(i,j)$ and call $i$ its \emph{column} and $j$ its \emph{row}. Since $v$ is even, $n$ is even if and only if $i$ is even. For $0\le i<v$ and $j\ge0$ let $\chi(i,j)=1$ if $ui+jv\in U$ and $\chi(i,j)=0$ otherwise, and put $\chi(-1,j)=0$. Let $R_j=\{i:\chi(i,j)=1\}$ be the set of columns of the terms in row $j$, and let $O=\{1,3,\dots,v-1\}$ be the set of odd columns.
+
+\begin{lemma}[Two types of representations]\label{lem:split}
+Let $n=ui+jv$ with $0\le i<v$ and $j\in\Z$, and let $x=ui_1+j_1v$ and $y=ui_2+j_2v$ be distinct terms, with $0\le i_1,i_2<v$ and $j_1,j_2\ge0$, such that $x+y=n$. Then either
+\begin{enumerate}
+\item[(A)] $i_1+i_2=i$ and $j_1+j_2=j$, or
+\item[(B)] $i_1+i_2=i+v$ and $j_1+j_2=j-u$; this case requires $i\le v-2$.
+\end{enumerate}
+In particular, $r(n)=0$ if $j<0$, and every representation of $n$ is of type \textup{(A)} if $j<u$.
+\end{lemma}
+\begin{proof}
+Since $\gcd(u,v)=1$, the congruence $u(i_1+i_2)\equiv ui\pmod v$ gives $i_1+i_2\equiv i\pmod v$; as $0\le i_1+i_2\le2v-2$ and $0\le i\le v-1$, either $i_1+i_2=i$ or $i_1+i_2=i+v$, and then $j_1+j_2=j$ or $j_1+j_2=j-u$, respectively. In the second case $i+v\le2v-2$. The last statement follows because $j_1,j_2\ge0$. \qedhere
+\end{proof}
+
+Kravitz and Steinerberger \cite[Thm.~1]{KS2018} proved the following, in which ``the set arising from'' a set of vectors is the Ulam set that they generate and $\mathbb N$ includes $0$:
+\begin{quote}\small
+``The set arising from nonparallel $\{v_1,v_2\}\subset\mathbb R^2_{\ge0}$ consists of all vectors of the form $v_1+nv_2$ and $nv_1+v_2$ for $n\in\mathbb N$ and all vectors of the form $mv_1+nv_2$ with $m,n\ge3$ both odd integers.''
+\end{quote}
+We use it with $v_1=(1,0)$ and $v_2=(0,1)$, and call the resulting set $W$. By the definition of an Ulam set, a point of $\Z_{\ge0}^2$ other than $(1,0)$ and $(0,1)$ belongs to $W$ if and only if it is the sum of exactly one pair of distinct points of $W$, and both points of such a pair lie coordinatewise below it.
+
+\begin{lemma}[Rows $0$ to $u$]\label{lem:strip}
+Let $u\ge3$ be odd and $v\ge2$ even with $\gcd(u,v)=1$, in either order. For $0\le i<v$ and $0\le j\le u$, the integer $ui+jv$ is a term of $U$ if and only if $(i,j)\in W$, that is, if and only if $i=1$, or $j=1$, or $i$ and $j$ are both odd and at least $3$. Equivalently,
+\begin{equation}\label{eq:rows0u}
+\begin{gathered}
+R_0=\{1\},\qquad R_1=\{0,1,\dots,v-1\},\\
+R_j=\{1\}\ \ (j\text{ even},\ 2\le j\le u-1),\qquad R_j=O\ \ (j\text{ odd},\ 3\le j\le u).
+\end{gathered}
+\end{equation}
+In particular, the even terms in the rows $0,\dots,u$ are the points $(2q,1)$, that is, the integers $e_q=v+2uq$ with $0\le q<V$.
+\end{lemma}
+\begin{proof}
+We argue by induction on $n=ui+jv$. The two initial terms are the points $(1,0)$ and $(0,1)$, both in $W$. The positive integers in the range of the lemma that are smaller than $\max(u,v)$, other than the smaller initial term, are the points $(i,0)$ with $2\le i<v/u$ if $u<v$, and the points $(0,j)$ with $2\le j<u/v$ if $v<u$; they are not terms, and they are not in $W$. Now let $n>\max(u,v)$, and let $x+y=n$ be a representation by terms. By Lemma~\ref{lem:split}, a representation of type (B) needs $j=u$ and $j_1=j_2=0$, that is, two distinct terms in row $0$. These would be smaller than $uv\le n$, and by induction the only term in row $0$ is $u=(1,0)$; so type (B) does not occur. In type (A) both points lie coordinatewise below $(i,j)$, hence in the range of the lemma, and $x,y<n$. So, by induction, the representations of $n$ correspond to the pairs of distinct points of $W$ with sum $(i,j)$. Since $n>\max(u,v)$, it follows that $n$ is a term if and only if there is exactly one such pair, that is, if and only if $(i,j)\in W$. The rows \eqref{eq:rows0u} are read off from the description of $W$, whose points with even first coordinate are the points $(i,1)$. \qedhere
+\end{proof}
+
+For the rows $0\le j<u$, Lemma~\ref{lem:strip} is due to Kuca \cite[Lemmas~5.4, 5.5]{Kuca2018}, who derives it from the theorem of Kravitz and Steinerberger through the Freiman homomorphism recalled in \S\ref{sec:prior}; the induction above also covers row $u$.
+
+For the rows above $u$ we organise the representations as follows. For $i\ge1$ call the pair of the points $(1,0)$ and $(i-1,j)$, that is, $u+(u(i-1)+jv)$, the \emph{step pair} at $(i,j)$. For $j\ge u+1$ let $N(i,j)$ be the number of representations of $ui+jv$ other than the step pair (for $i=0$, the number of all representations). By \eqref{eq:rows0u} the only term in row $0$ is $(1,0)$, so a representation of type (A) with a summand in row $0$ is the step pair, every other representation of type (A) has both rows in $[1,j-1]$, and both rows of a representation of type (B) are at most $j-u$. Hence
+\begin{equation}\label{eq:step}
+r(ui+jv)=N(i,j)+\chi(i-1,j),
+\end{equation}
+where $N(i,j)$ is determined by the rows $0,\dots,j-1$. Since $ui+jv\ge(u+1)v>\max(u,v)$, it follows that
+\begin{equation}\label{eq:steprule}
+\chi(i,j)=\begin{cases}0&\text{if }N(i,j)\ge2,\\ 1-\chi(i-1,j)&\text{if }N(i,j)=1,\\ \chi(i-1,j)&\text{if }N(i,j)=0.\end{cases}
+\end{equation}
+Each row is thus determined, column by column, by the rows below it and the earlier columns of the same row. (Read along a row, \eqref{eq:steprule} is the map of Kravitz and Steinerberger \cite[\S4.1]{KS2018} applied to the word $(\min(N(i,j),2))_i$.) We group the representations counted by $N(i,j)$ into classes according to the rows of their summands: for $1\le j_1\le j_2$ with $j_1+j_2=j$ we write $(j_1,j_2)_{\mathrm A}$ for the representations of type (A) with summands in the rows $j_1$ and $j_2$, and for $0\le j_1\le j_2$ with $j_1+j_2=j-u$ we write $(j_1,j_2)_{\mathrm B}$ for those of type (B). A representation in a class $(j_1,j_1)$ uses two distinct columns of row $j_1$. We write a representation as a sum of two points.
+
+%======================================================================
+\section{The rows $u+1$ to $2u$}\label{sec:rows}
+%======================================================================
+
+\begin{lemma}[Rows $u+1$ to $2u$]\label{lem:rowsgen}
+Let $u\ge5$ be odd and $v\ge6$ even with $\gcd(u,v)=1$, in either order. Then
+\begin{gather*}
+R_{u+1}=\{0\},\qquad R_{u+2}=\{v-1\},\qquad R_{u+3}=\{1,v-1\},\\
+R_{u+2m}=\emptyset\ \ \bigl(2\le m\le\tfrac{u-1}{2}\bigr),\qquad R_{u+2m+1}=\{1\}\ \ \bigl(2\le m\le\tfrac{u-3}{2}\bigr),\qquad R_{2u}=\{1,4,5\}.
+\end{gather*}
+In particular, the even terms in the rows $u+1,\dots,2u$ are the points $(0,u+1)$ and $(4,2u)$, that is, the integers $e_V=v+uv$ and $E=4u+2uv$.
+\end{lemma}
+\begin{proof}
+We determine the rows $j=u+1,\dots,2u$ in increasing order, and each row column by column, by \eqref{eq:step} and \eqref{eq:steprule}, using \eqref{eq:rows0u} and the rows already determined. The two families of rows treated last, the rows $u+2m$ and the rows $u+2m+1$, interleave, but each row uses only the rows below it. We shall use the following two observations, for $u+1\le j\le2u$, repeatedly.
+\begin{enumerate}
+\item[(O1)] In the rows $0,\dots,j-1$, a term in an even column either lies in row $1$, all of whose columns carry terms, or, if $j>u+1$, is the point $(0,u+1)$. Indeed, by \eqref{eq:rows0u} the rows $j'\le u$ other than row $1$ have their columns in $O$, and, by the rows already determined, the rows $u+2,\dots,j-1$ have their columns in $\{1,v-1\}$.
+\item[(O2)] Let $j$ be even, so that $j-u$ is odd. Then the two rows of a class $(j_1,j_2)_{\mathrm B}$ are an even row $j_e$ and an odd row $j_o$, both at most $u$. By \eqref{eq:rows0u}, $R_{j_e}=\{1\}$ and $v-1\in R_{j_o}$, so the only representation in the class is $(1,j_e)+(v-1,j_o)$, at $i=0$. As $j_e$ runs over $0,2,\dots,j-u-1$, type (B) gives exactly $(j-u+1)/2$ representations at $i=0$ and none at $i\ge1$.
+\end{enumerate}
+
+\emph{Row $u+1$.} Type (A): $(1,u)_{\mathrm A}$ consists of $(i-i_2,1)+(i_2,u)$ with $i_2\in O$ and $i_2\le i$, which gives $\lfloor(i+1)/2\rfloor$ representations. The other classes $(j_1,j_2)_{\mathrm A}$ have $2\le j_1\le j_2\le u-1$, so both summands lie in odd columns and these classes contribute only at even $i\ge2$. Among them is $(2,u-1)_{\mathrm A}$, which contains the representation $(1,2)+(1,u-1)$ at $i=2$; \emph{here $u\ge5$ is used}, so that the rows $2$ and $u-1$ are distinct. Type (B): by (O2), only $(1,0)+(v-1,1)$, at $i=0$. Hence $N(0,u+1)=N(1,u+1)=1$ and $N(i,u+1)\ge2$ for $i\ge2$. By \eqref{eq:steprule}, $\chi(0,u+1)=1$, $\chi(1,u+1)=0$ and $\chi(i,u+1)=0$ for $i\ge2$. Thus $R_{u+1}=\{0\}$.
+
+\emph{Row $u+2$.} Type (A): $(1,u+1)_{\mathrm A}$ consists of $(i,1)+(0,u+1)$, one representation at every $i$. The other classes $(j_1,j_2)_{\mathrm A}$ have $2\le j_1<j_2\le u$ and the odd sum $u+2$, so each of them pairs an even row $j_e$ with an odd row $j_o\ge3$. There are $(u-1)/2$ of them ($j_e=2,4,\dots,u-1$), and each consists of $(1,j_e)+(i-1,j_o)$: one representation if $i$ is even and $i\ge2$, and none otherwise. Type (B): the class $(0,2)_{\mathrm B}$ is empty, as $i+v-1\notin R_2=\{1\}$. The class $(1,1)_{\mathrm B}$ consists of $(i_1,1)+(i_2,1)$ with $i_1<i_2\le v-1$ and $i_1+i_2=i+v$, so that $i+1\le i_1<(i+v)/2$; this gives $\lfloor(v-1-i)/2\rfloor$ representations. Hence
+\[
+N(i,u+2)=1+\tfrac{u-1}{2}\,[\,i\text{ even},\ i\ge2\,]+\lfloor(v-1-i)/2\rfloor .
+\]
+The right-hand side is at least $2$ for $i\le v-2$ and equals $1$ at $i=v-1$. So $\chi(i,u+2)=0$ for $i\le v-2$ and $\chi(v-1,u+2)=1$; thus $R_{u+2}=\{v-1\}$.
+
+\emph{Row $u+3$.} By (O2), type (B) gives the two representations $(1,0)+(v-1,3)$ and $(1,2)+(v-1,1)$ at $i=0$, and none at $i\ge1$. Type (A): the class $(1,u+2)_{\mathrm A}$ consists of $(0,1)+(v-1,u+2)$, at $i=v-1$ only, and the class $(2,u+1)_{\mathrm A}$ consists of $(1,2)+(0,u+1)$, at $i=1$ only. The remaining classes have $3\le j_1\le j_2\le u$, so both summands lie in odd columns and these classes contribute only at even $i\ge2$. Among them is $(3,u)_{\mathrm A}$, whose representations $(i_1,3)+(i-i_1,u)$ with $i_1\in O$, $i_1<i$, number $i/2$ at every even $i\ge2$; \emph{here $u\ge5$ is used}, so that the rows $3$ and $u$ are distinct. Hence $N(0,u+3)=2$, $N(1,u+3)=1$, $N(2,u+3)\ge1$, $N(i,u+3)=0$ for odd $i$ with $3\le i\le v-3$, $N(i,u+3)\ge2$ for even $i\ge4$, and $N(v-1,u+3)=1$ (here $v-1\ge5$). We now apply \eqref{eq:steprule} column by column. First, $\chi(0,u+3)=0$ and $\chi(1,u+3)=1$. Next, $\chi(2,u+3)=0$; this holds also when $N(2,u+3)=1$, since then $\chi(2,u+3)=1-\chi(1,u+3)$. For $3\le i\le v-2$, $\chi(i,u+3)=0$ at even $i$, and at odd $i$ it equals $\chi(i-1,u+3)=0$. Finally, $\chi(v-1,u+3)=1-\chi(v-2,u+3)=1$. So $R_{u+3}=\{1,v-1\}$.
+
+\emph{Row $u+4$.} Type (A): the class $(1,u+3)_{\mathrm A}$ consists of $(i-i_2,1)+(i_2,u+3)$ with $i_2\in\{1,v-1\}$ and $i_2\le i$, which gives $[\,i\ge1\,]+[\,i=v-1\,]$ representations. The class $(2,u+2)_{\mathrm A}$ is empty, as $(1,2)+(v-1,u+2)$ has the column sum $v$, and the class $(3,u+1)_{\mathrm A}$ consists of $(i,3)+(0,u+1)$, one representation if $i$ is odd. The remaining classes have $4\le j_1<j_2\le u$ and the odd sum $u+4$, so each of them pairs an even row $j_e\ge4$ with an odd row $j_o$. There are $(u-3)/2$ of them, and each consists of $(1,j_e)+(i-1,j_o)$, one representation at every even $i\ge2$. Type (B): the classes $(0,4)_{\mathrm B}$ and $(2,2)_{\mathrm B}$ are empty, as $R_4=\{1\}$ and $R_2$ has only one element. The class $(1,3)_{\mathrm B}$ consists of $(i+v-i_2,1)+(i_2,3)$ with $i_2\in O$ and $i_2\ge i+1$, which gives $\lfloor(v-i)/2\rfloor$ representations. Hence
+\[
+N(i,u+4)=\lfloor(v-i)/2\rfloor+[\,i\ge1\,]+[\,i=v-1\,]+[\,i\text{ odd}\,]+\tfrac{u-3}{2}\,[\,i\text{ even},\ i\ge2\,].
+\]
+The first term is at least $2$ for $i\le v-4$, and the sum is at least $3$, $2$, $3$ at $i=v-3$, $v-2$, $v-1$. So $N(i,u+4)\ge2$ at every $i$, and $R_{u+4}=\emptyset$.
+
+\emph{Rows $u+2m$ with $3\le m\le(u-1)/2$} (there are none if $u=5$). Let $j=u+2m$; it suffices to count four classes. First, $(1,2m-1)_{\mathrm B}$, with $5\le 2m-1\le u-2$, consists of $(i+v-i_2,1)+(i_2,2m-1)$ with $i_2\in O$ and $i_2\ge i+1$; it gives $\lfloor(v-i)/2\rfloor$ representations, at least $2$ for $i\le v-4$ and $1$ at $i=v-3$ and $i=v-2$. Second, $(1,j-1)_{\mathrm A}$ consists of $(i-1,1)+(1,j-1)$, since $R_{j-1}=R_{u+2(m-1)+1}=\{1\}$; this gives one representation at every $i\ge1$. Third, $(2m-1,u+1)_{\mathrm A}$ consists of $(i,2m-1)+(0,u+1)$, one representation at every odd $i$. Fourth, $(2m,u)_{\mathrm A}$, with $2m\le u-1$, consists of $(1,2m)+(i-1,u)$, one representation at every even $i\ge2$. Hence $N(i,j)\ge2$ for $i\le v-4$, and $N(i,j)$ is at least $3$, $3$, $2$ at $i=v-3$, $v-2$, $v-1$. So $R_j=\emptyset$.
+
+\emph{Rows $u+2m+1$ with $2\le m\le(u-1)/2$}, that is, the rows $u+5,u+7,\dots,2u$ (for $u=5$, only row $10$). Let $j=u+2m+1$, so that $j$ is even and $j-u=2m+1$. By (O2), type (B) gives exactly $m+1$ representations at $i=0$ and none at $i\ge1$. A representation of type (A) at $i=0$ would need two distinct points in column $0$, which by (O1) lie in the rows $1$ and $u+1$, whose sum $u+2$ is odd; so $N(0,j)=m+1\ge3$. A representation of type (A) at an odd $i$ has one summand in an even column; by (O1) this summand is a point of row $1$ or the point $(0,u+1)$. Its partner then lies in row $j-1=u+2m$, which is empty, or is the point $(i,2m)$, which is a term only for $i=1$, as $R_{2m}=\{1\}$. Hence $N(1,j)=1$, from $(1,2m)+(0,u+1)$, and $N(i,j)=0$ for odd $i\ge3$. At even $i\ge2$ the same argument shows that both summands lie in odd columns.
+
+If $m\le(u-3)/2$, then $2m+1\le u-2$, and the class $(2m+1,u)_{\mathrm A}$, with two distinct odd rows, consists of $(i_1,2m+1)+(i-i_1,u)$ with $i_1\in O$, $i_1<i$; it gives $i/2$ representations at every even $i\ge2$. So $N(2,j)\ge1$ and $N(i,j)\ge2$ for even $i\ge4$, and \eqref{eq:steprule} gives $\chi(0,j)=0$, $\chi(1,j)=1$, $\chi(2,j)=0$, and then $\chi(i,j)=0$ for all $i\ge3$. So $R_j=\{1\}$.
+
+If $m=(u-1)/2$, that is, $j=2u$, the only class with both rows at most $u$ is the diagonal $(u,u)_{\mathrm A}$. Its representations $(i_1,u)+(i-i_1,u)$, with $i_1<i-i_1$ both odd, number none at $i=2$, one at $i=4$ and at $i=6$ (namely $i_1=1$), and at least two at every even $i\ge8$ ($i_1=1,3$). Every other class with both summands in odd columns pairs a row $j_2\in\{u+2,u+3,u+5,u+7,\dots,2u-2\}$ (these are the rows between $u$ and $2u$ that have a term in an odd column) with the row $2u-j_2$. The class $(u-2,u+2)_{\mathrm A}$ is empty, as $(i-v+1,u-2)+(v-1,u+2)$ would need the column $i-v+1=0$, which is not in $R_{u-2}=O$. For each of the other $(u-3)/2$ values of $j_2$, the row $2u-j_2$ is an even row of \eqref{eq:rows0u}, so $R_{2u-j_2}=\{1\}$, and the class consists of $(1,2u-j_2)+(1,j_2)$, at $i=2$ only (the column $v-1$ of row $u+3$ would give the column sum $v$). Hence
+\[
+N(i,2u)=\tfrac{u+1}{2},\ 1,\ \tfrac{u-3}{2},\ 0,\ 1,\ 0,\ 1\qquad(i=0,1,\dots,6),
+\]
+$N(i,2u)\ge2$ for even $i\ge8$, and $N(i,2u)=0$ for odd $i\ge7$. Since $(u-3)/2\ge1$ (\emph{here $u\ge5$ is used}), \eqref{eq:steprule} gives $\chi(i,2u)=0,1,0,0,1,1,0$ for $i=0,1,\dots,6$, as far as $i\le v-1$, and $\chi(i,2u)=0$ for $i\ge7$; here $v\ge6$ is used, so that the columns $4$ and $5$ exist. So $R_{2u}=\{1,4,5\}$.
+
+Finally, the only even columns that occur in the rows $u+1,\dots,2u$ are the column $0$ of row $u+1$ and the column $4$ of row $2u$. \qedhere
+\end{proof}
+
+No step of the proof of Lemma~\ref{lem:rowsgen} compares $u$ with $v$. Each count is a sum, over splittings of the row index that depend only on $u$, of column counts that depend only on $v$ and $i$; and the column index is reduced modulo $v$ only in representations of type (B). For $v=6$ the columns $4$ and $5$ of row $2u$ are the columns $v-2$ and $v-1$; the argument is unchanged.
+
+The decisive step is the last one. In each even row $u+2m+1<2u$, the two distinct odd rows $2m+1$ and $u$ of \eqref{eq:rows0u} have indices that sum to $u+2m+1$, and the representations of the class $(2m+1,u)_{\mathrm A}$ exclude every even column $i\ge4$. In row $2u$ the only such pair of rows is the diagonal pair $(u,u)$, whose class has one representation at each of the columns $4$ and $6$; this places the term $E$ at the point $(4,2u)$ for every odd $u\ge5$.
+
+%======================================================================
+\section{The even integers above row $2u$ and below $E$}\label{sec:above}
+%======================================================================
+
+\begin{lemma}[Above row $2u$]\label{lem:above}
+Let $u\ge5$ be odd and $v\ge6$ even with $\gcd(u,v)=1$, in either order. Every even integer $n<E$ of the form $n=ui+jv$ with $0\le i<v$ and $j>2u$ is one of the points
+\[
+(0,2u+t)\ \text{ with } t\ge1,\ tv<4u,\qquad\text{or}\qquad (2,2u+t)\ \text{ with } t\ge1,\ tv<2u .
+\]
+None of these points is a term of $U$.
+\end{lemma}
+\begin{proof}
+Put $t=j-2u\ge1$. As $E=4u+2uv$, the inequality $n<E$ reads $ui<4u-tv$; for even $i$ this leaves only $i=0$, if $tv<4u$, and $i=2$, if $tv<2u$. In particular, $t<4u/v\le2u/3<u$. Each point has at least the following representations; their summands lie in the rows $0,\dots,2u$, which are given by \eqref{eq:rows0u} and Lemma~\ref{lem:rowsgen}.
+\begin{itemize}
+\item $(0,2u+t)$, $t$ odd: the pairs $(i_1,t)+(v-i_1,u)$ of type (B) with $i_1\in O$; both rows are odd rows of \eqref{eq:rows0u}, and they are distinct. There are $v/2\ge3$ of them.
+\item $(0,2u+t)$, $t$ even: the pairs $(1,j_1)+(v-1,u+t-j_1)$ of type (B) with $j_1$ even and $t\le j_1\le u-1$; here $R_{j_1}=\{1\}$, and $u+t-j_1$ is an odd row of \eqref{eq:rows0u}, which contains $v-1$. There are $(u+1-t)/2$ of them.
+\item $(2,2u+t)$, $t$ odd: the pairs $(i_1,t)+(v+2-i_1,u)$ of type (B) with $i_1\in O$ and $3\le i_1\le v-1$. There are $v/2-1\ge2$ of them.
+\item $(2,2u+t)$, $t$ even: the pairs $(1,j_1)+(1,2u+t-j_1)$ of type (A) with $j_1$ even and $t\le j_1\le u-1$; here $2u+t-j_1$ is an even row in $[u+3,2u]$, which contains the column $1$ by Lemma~\ref{lem:rowsgen}. There are $(u+1-t)/2$ of them.
+\end{itemize}
+In the two cases with $t$ even the count is at least $2$ if $t\le u-3$. For the points $(2,2u+t)$ this holds because $t<2u/v\le u/3\le u-3$. For the points $(0,2u+t)$ we have $t<4u/v\le2u/3$, which is at most $u-3$ if $u\ge9$; for $u=5$ an even $t$ with $tv<4u$ exists only when $v<10$, and then $t=2=u-3$; for $u=7$ these $t$ are $t=2$ when $v<14$ and, if $v=6$, also $t=4=u-3$. So $r(n)\ge2$ in every case, and since $n>\max(u,v)$, $n$ is not a term. \qedhere
+\end{proof}
+
+For $v>4u$ there are no such points. For $u<v<4u$ they are the point $(0,2u+1)$, together with $(2,2u+1)$ and $(0,2u+2)$ if $v<2u$, and with $(0,2u+3)$ if $3v<4u$. For $v<u$ the list is longer, and only then do points $(2,2u+t)$ with even $t$ occur. Because of these points the case $v<u$ needs an argument of its own: at them no pair of type (B) has a summand in row $u$, and the representations that exclude them come from the column $1$ of the even rows $u+3,\dots,2u$ (Lemma~\ref{lem:rowsgen}). The pair $(v-1,u+3)+(3,t-3)$ of type (B) is also present when $t\ge4$, but it is not needed.
+
+\begin{proposition}\label{prop:Elt}
+Let $u\ge5$ be odd and $v\ge6$ even with $\gcd(u,v)=1$, in either order. Then the even terms of $U$ below $E=u(2v+4)$ are exactly $e_q=v+2uq$ with $0\le q\le v/2$, and $E$ is a term of $U$.
+\end{proposition}
+\begin{proof}
+Every term is a point $(i,j)$ with $j\ge0$. By Lemma~\ref{lem:strip} the even terms in the rows $0,\dots,u$ are $e_0,\dots,e_{V-1}$. By Lemma~\ref{lem:rowsgen} the even terms in the rows $u+1,\dots,2u$ are $e_V$ and $E$. By Lemma~\ref{lem:above} no even integer below $E$ in a row above $2u$ is a term. \qedhere
+\end{proof}
+
+Proposition~\ref{prop:Elt} is part (i) of Theorem~\ref{thm:main}.
+
+%======================================================================
+\section{Representation counts around $E$}\label{sec:counts}
+%======================================================================
+In this section $u\ge5$ is odd and $v\ge6$ even with $\gcd(u,v)=1$, in either order. All representations that we count have both summands in the rows $0,\dots,2u$; we use \eqref{eq:rows0u} and Lemma~\ref{lem:rowsgen} in the following form.
+\begin{enumerate}
+\item[(C0)] In the rows $0,\dots,2u$, the column $0$ has a term only in the rows $1$ and $u+1$.
+\item[(C1)] The column $1$ has a term in every row $0,\dots,u$, and in the rows $u+1,\dots,2u$ exactly in the even rows $u+3,u+5,\dots,2u$.
+\item[(C2)] The column $2$ has a term only in row $1$, and the column $3$ only in the odd rows $1,3,\dots,u$.
+\item[(C3)] In the rows $0,\dots,u$, a term in a column $i\ge2$ lies in row $1$ or in an odd row; the even rows, row $0$ included, are $\{1\}$.
+\end{enumerate}
+(For (C0)--(C2) note that $v-1\ge5$, so the column $v-1$ of the rows $u+2$ and $u+3$ is none of the columns $0,1,2,3$, and $R_{2u}=\{1,4,5\}$.)
+
+\begin{theorem}[The countdown]\label{thm:countdown}
+For $0\le k\le u-1$ let $n_k=E-2vk$, which is the point $(4,2u-2k)$. The representations of $n_k$ are exactly
+\begin{enumerate}
+\item the pairs $(1,j)+(3,2u-2k-j)$ with $j$ odd and $\max(1,u-2k)\le j\le\min(u,2u-2k-1)$, and
+\item for $k=u-1$ only, the pair $(0,1)+(4,1)$, that is, $e_0+e_2=v+(v+4u)$.
+\end{enumerate}
+Hence $r(n_k)=\min(k+1,u-k)+[k=u-1]$. In particular, $r(E)=1$, so $E$ is a term, and $r(n_k)=k+1$ for $0\le k\le(u-1)/2$.
+\end{theorem}
+\begin{proof}
+Put $J=2u-2k\in[2,2u]$. By Lemma~\ref{lem:split}, a representation of $n_k$ is either of type (A), with columns summing to $4$ and rows summing to $J\le2u$, or of type (B), with columns summing to $v+4$ and rows summing to $J-u=u-2k$.
+
+\emph{Type (B).} The rows sum to $u-2k\le u$, an odd number (there is nothing to count if it is negative), so one row is even and at most $u$, and by (C3) its summand lies in column $1$. The partner column would then be $v+3>v-1$, so there is no representation of type (B).
+
+\emph{Type (A).} The column pairs are $\{0,4\}$, $\{2,2\}$ and $\{1,3\}$. A pair $\{2,2\}$ needs two distinct terms in column $2$, and by (C2) there is only $(2,1)$. For $\{0,4\}$: by (C0) the summand in column $0$ is $(0,1)$ or $(0,u+1)$, and the terms in even columns in the rows $\le2u$ are those of row $1$ and the points $(0,u+1)$ and $(4,2u)$. The four candidate pairs $(0,1)+(4,1)$, $(0,u+1)+(4,1)$, $(0,1)+(4,2u)$ and $(0,u+1)+(4,2u)$ have the row sums $2$, $u+2$, $2u+1$ and $3u+1$. The second and third sums are odd, while $J$ is even, and the fourth exceeds $2u$; so only $(0,1)+(4,1)$ remains, with $J=2$, that is, $k=u-1$. For $\{1,3\}$: by (C2) the summand in column $3$ lies in an odd row $j'\le u$, so the summand in column $1$ lies in the odd row $j=J-j'$; by (C1), a term of column $1$ in an odd row lies in a row at most $u$. Conversely, for all odd $j,j'\in[1,u]$ with $j+j'=J$, both points $(1,j)$ and $(3,j')$ are terms. So these representations are the pairs in (1). Their number is the number of odd $j$ with $\max(1,u-2k)\le j\le\min(u,2u-2k-1)$, which is $k+1$ if $k\le(u-1)/2$ and $u-k$ otherwise. Finally, $E=n_0>\max(u,v)$ and $r(E)=1$, so $E$ is a term. \qedhere
+\end{proof}
+
+\begin{proposition}[Earlier even terms]\label{prop:earlier}
+Let $1\le q\le V$. Then $r(e_q)=1$, with the unique representation $u+(u(2q-1)+v)$, and $r(e_q-2vk)=0$ for all $k\ge1$.
+\end{proposition}
+\begin{proof}
+First let $q<V$. Then $e_q-2vk$ is the point $(2q,1-2k)$. For $k\ge1$ its row is negative, and $r=0$ by Lemma~\ref{lem:split}. For $k=0$ every representation is of type (A) with rows $0$ and $1$, and row $0$ is $\{1\}$; this leaves only $(1,0)+(2q-1,1)$. Now let $q=V$. Then $e_V-2vk$ is the point $(0,u+1-2k)$. Type (A) needs two distinct terms in column $0$ in the rows $\le u+1$, that is, $(0,1)$ and $(0,u+1)$ by (C0), whose rows sum to $u+2\ne u+1-2k$. Type (B) needs rows summing to $1-2k$, so $k=0$, and then rows $0$ and $1$ give the single pair $(1,0)+(v-1,1)$. \qedhere
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}]
+In the coordinates of \S\ref{sec:frame}, $E$ is the point $(4,2u)$, and
+\[
+E-2vk-2ul=(4-2l)u+(2u-2k)v .
+\]
+Put $J=2u-2k\in[2,2u]$. Reducing the column $4-2l$ modulo $v$, we see that the integer counted by $\rho(k,l)$ is the point $(4-2l,J)$ if $l\le2$; the point $(i,u-2k)$ with $i=v+4-2l\in[0,v-2]$ if $3\le l\le V+2$; and the point $(2v+4-2l,-2k)$, whose column lies in $[2,v-2]$, if $V+3\le l\le v+1$. In every case the rows of the summands of a representation are at most $2u$.
+
+\emph{Negative rows and row $0$.} By Lemma~\ref{lem:split}, $r=0$ at a point with a negative row. At a point $(i',0)$ with $i'\ge2$, type (A) needs two distinct terms in row $0$, which is $\{1\}$, and type (B) needs rows summing to $-u$; so $r=0$. These two facts give $\rho(k,l)=0$ for $l\ge V+3$, and for $3\le l\le V+2$ and $k\ge(u+1)/2$.
+
+\emph{The cases $3\le l\le V+1$, $k\le(u-1)/2$.} The point is $(i,j)$ with $i\in[2,v-2]$ even and $j=u-2k$ an odd row in $[1,u]$. Type (B) needs rows summing to $-2k$: for $k\ge1$ this is impossible, and for $k=0$ it needs two distinct terms in row $0$, which is $\{1\}$. In type (A) the rows split into an even and an odd row, both at most $u$. By (C3) the summand in the even row $j_e$ is $(1,j_e)$, and its partner $(i-1,j-j_e)$ is a term, since an odd row of \eqref{eq:rows0u} contains every odd column. So the representations are $(1,j_e)+(i-1,j-j_e)$ with $j_e$ even in $[0,j-1]$, and $\rho(k,l)=(j+1)/2=(u+1)/2-k$.
+
+\emph{The case $l=V+2$.} Here $i=0$. For $k\le(u-1)/2$, type (A) needs two distinct terms of column $0$ in rows $\le u$, and there is only $(0,1)$; type (B) needs rows summing to $-2k$, so $k=0$, and then two distinct terms in row $0$, which is $\{1\}$. So $\rho(k,V+2)=0$.
+
+\emph{The case $l=2$: the point $(0,J)$.} If $k\ge(u+1)/2$, then $J\le u-1$; type (A) needs two terms in column $0$ in rows $\le u-1$, and there is only $(0,1)$, while type (B) needs $J\ge u$; so $\rho(k,2)=0$. If $k\le(u-1)/2$, then $J\in[u+1,2u]$. Type (A) needs two terms in column $0$, by (C0) the points $(0,1)$ and $(0,u+1)$, whose rows sum to the odd number $u+2\ne J$. In type (B) the columns sum to $v$ and the rows to $J-u$, an odd number at most $u$. By (C3) the summand in the even row $j_e$ is $(1,j_e)$, and its partner $(v-1,J-u-j_e)$ is a term. (A summand of row $1$ in an even column would need a partner in an even row and an even column, and there is none.) So $\rho(k,2)=(J-u+1)/2=(u+1)/2-k$.
+
+\emph{The case $l=1$: the point $(2,J)$.} Type (B) would need, by (C3), a summand $(1,j_e)$ and a partner in column $v+1$, and there is none. In type (A) the column pairs are $\{1,1\}$ and $\{0,2\}$. If $k\ge(u+1)/2$, then $J\le u-1$, and the pairs $(1,j_1)+(1,J-j_1)$ with $0\le j_1<J/2$ give $J/2=u-k$ representations (the step pair is the one with $j_1=0$); by (C0) and (C2) the pair $(0,1)+(2,1)$ adds one more exactly when $J=2$, that is, $k=u-1$. If $k\le(u-1)/2$, then $J\in[u+1,2u]$, and by (C0) and (C2) the column pair $\{0,2\}$ gives nothing (the row sums $2$ and $u+2$ differ from $J$). By (C1), a pair $(1,j_1)+(1,j_2)$ with $j_1<j_2$ and $j_1+j_2=J$ has either both rows in $[J-u,u]$, which gives $k$ representations ($J-u\le j_1\le J/2-1$), or $j_2$ even in $[u+3,J]$ and $j_1=J-j_2\in[0,J-u-3]$, which gives $(J-u-1)/2=(u-2k-1)/2$ representations. Together they give $\rho(k,1)=(u-1)/2$. In both cases $\rho(k,1)=\min((u-1)/2,u-k)+[k=u-1]$.
+
+\emph{The case $l=0$} is Theorem~\ref{thm:countdown}. \qedhere
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part (i) is Proposition~\ref{prop:Elt}. Part (ii) is Theorem~\ref{thm:countdown}, and part (iii) is the case $k=0$ of Theorem~\ref{thm:lattice}: $\rho(0,0)=1$, $\rho(0,1)=(u-1)/2$, $\rho(0,l)=(u+1)/2$ for $2\le l\le V+1$, and $\rho(0,l)=0$ for $V+2\le l\le v+1$. \qedhere
+\end{proof}
+
+The counts of Theorems~\ref{thm:countdown} and~\ref{thm:lattice} use only the rows $0,\dots,2u$, that is, Lemmas~\ref{lem:strip} and~\ref{lem:rowsgen}; Lemma~\ref{lem:above} is needed only for Theorem~\ref{thm:main}(i). Proposition~\ref{prop:earlier} uses only the rows $0,\dots,u+1$.
+
+%======================================================================
+\section{Remarks}\label{sec:remarks}
+%======================================================================
+
+\begin{remark}[The case $u=5$]\label{rem:u5}
+For $u=5$ and every even $v\ge6$ coprime to $5$, Theorems~\ref{thm:main} and~\ref{thm:lattice} hold. By Lemma~\ref{lem:rowsgen}, the terms of $U(5,v)$ in the rows $6,\dots,10$ are exactly $6v$, $12v-5$, $8v+5$, $13v-5$, $10v+5$, $10v+20$ and $10v+25$, and Lemma~\ref{lem:above} is needed only for $v<20$. However, $E=10v+20$ is not the last even term. In exactly generated sequences, for each of the $118$ even $v$ with $6\le v\le300$ coprime to $5$, the first even term above $E$ is $19v+10$, the point $(2,3u+4)=(2,19)$. It has the single representation $(6v-5)+(13v+15)$, that is, $(v-1,1)+(3,13)$, of type (B), and there is no countdown at this point: $r(19v+10-2vk)=1,2,\lfloor(v+10)/4\rfloor,v/2+3,\lfloor(3v+2)/4\rfloor$ for $k=0,\dots,4$. These are observations on computed sequences, not theorems; the upper half of Conjecture~\ref{conj7} fails for $u=5$, as Finch's threshold $u\ge7$ anticipates (his Conjecture~1(b) predicts infinitely many even terms for $(5,v)$, $v\ne6$).
+\end{remark}
+
+\begin{remark}[The case $u=3$]\label{rem:u3}
+The hypothesis $u\ge5$ of Lemma~\ref{lem:rowsgen} cannot be dropped. For $u=3$ the computation of row $u+1=4$ proceeds as in the proof of Lemma~\ref{lem:rowsgen}, except at $i=2$: the rows $2$ and $u-1$ coincide, so the class $(2,u-1)_{\mathrm A}$ is empty and $N(2,4)=1$. As $N(0,4)=N(1,4)=1$, \eqref{eq:steprule} gives $\chi(0,4)=1$, $\chi(1,4)=0$ and $\chi(2,4)=1$: the integer $4v+6$ is a term of $U(3,v)$ for every even $v>3$ coprime to $3$. This integer lies strictly between $e_V=4v$ and $E=6v+12$, so Theorem~\ref{thm:main}(i) fails for every such $v$.
+\end{remark}
+
+\begin{remark}[Computational cross-checks]\label{rem:checks}
+The proofs above do not use computation. As a cross-check, independent programs generated $U$ exactly from the definition and compared it with the statements.
+\begin{itemize}
+\item Theorem~\ref{thm:main} and Lemmas~\ref{lem:strip}--\ref{lem:above}, with every count in the proof of Lemma~\ref{lem:rowsgen} and every named family in Lemma~\ref{lem:above}: for $u<v$, every even $v\le500$ coprime to $u$ for odd $5\le u\le51$ ($4572$ pairs) and every such $v\le300$ for $53\le u\le101$ ($2275$ pairs); for $v<u$, every even $v<u$ coprime to $u$ for odd $7\le u\le151$ ($2201$ pairs); $v\in\{6,8,10,12\}$ for every odd $u\le701$ with $u>v$ ($1086$ pairs); and every $v\le200$ with $v>u$ for $5\le u\le61$ ($1978$ pairs). A second, separately written program checked the same statements on $4452$ pairs with $u<v$ ($5\le u\le41$ with $v\le600$, and $16$ further pairs with $v$ up to $2004$) and on $1516$ pairs in both orders ($631$ of them with $v<u$). There was no discrepancy.
+\item Theorem~\ref{thm:lattice}: the formula was first found on the pairs with $u\le21$ ($199$ pairs, $51\,739$ points), then frozen, and then tested on $228$ pairs with $23\le u\le41$ and $v\le60$, in both orders ($140\,567$ points); there was no discrepancy. A separate program recomputed $2981$ points on $20$ pairs.
+\item Remarks~\ref{rem:u5} and~\ref{rem:u3}: all $118$ admissible $v\le300$ for $u=5$, and all $99$ admissible $v\le300$ for $u=3$.
+\end{itemize}
+The programs, with their stored outputs and the commands that reproduce them, and the Lean file of Lemma~\ref{lem:split}, are at \url{https://github.com/whyitholds/ulam-finch-conjectures-6-7}.
+\end{remark}
+
+%======================================================================
+\section*{Use of AI tools}
+%======================================================================
+The results of this note were found, and its proofs and text were written, by large language models (Anthropic's Claude, Opus and Fable models, 2026 versions) working under the author's direction. The author chose the questions, the order of the work and the checks, and decided what is claimed. The proofs were checked independently of the sessions that wrote them: each proof was re-derived by a separate model session, and every number in the text was traced to its source or recomputed, with a program written from the definition of $U(a,b)$, by a session that had not written the text. The case split of Lemma~\ref{lem:split}, for $j\ge0$, has also been checked in the Lean~4 proof assistant. After the results and proofs of this note had been written, a second AI system from a different developer (OpenAI's GPT) examined them independently. It gave a separate proof of a more general formula for the counts $r(n)$ in the rows $0,\dots,2u$, of which Theorem~\ref{thm:main}(ii), (iii) and Theorem~\ref{thm:lattice} are special cases; it proved Theorems~\ref{thm:main} and~\ref{thm:lattice}, the list of Theorem~\ref{thm:countdown}, Proposition~\ref{prop:earlier} and the conclusion of Remark~\ref{rem:u3} in Lean~4, from formal statements written in the author's sessions (these formal proofs are not among the supplementary files); and it pointed out a wrongly worded sentence in the proof of Lemma~\ref{lem:above}, corrected here. No result or proof of this note originates with it; the only passage it affected is that sentence of Lemma~\ref{lem:above}. The author takes full responsibility for the content of this note. No AI tool is an author.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

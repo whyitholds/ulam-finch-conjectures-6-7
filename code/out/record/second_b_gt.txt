@@ -1,0 +1,1 @@
+GT u=5..41, v in (u,6u]: pairs=885 failing=0; cells (2,2u+t), t even >= 4, with exactly one type-B pair: 0

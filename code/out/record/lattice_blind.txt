@@ -1,0 +1,1 @@
+blind: 228 pairs (o = 23..41, e = 6..60; 111 with e < o, 117 with e > o), 140567 cells: 0 wrong, 0 pairs with an exception

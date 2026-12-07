@@ -1,0 +1,2 @@
+u=3: 99 admissible v in (3,300]; (E<) holds or 4v+6 not a term in 0
+python3 -I check.py u3  0.22s user 0.31s system 71% cpu 0.748 total

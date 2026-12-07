@@ -1,0 +1,1 @@
+SMALLV v in [6, 8, 10], v < u <= 301: pairs=363 failing=0; cells (2,2u+t), t even >= 4, with exactly one type-B pair: 6682

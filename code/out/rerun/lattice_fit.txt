@@ -1,0 +1,1 @@
+fit: 199 pairs (o = 5..21, e = 6..60; 28 with e < o, 171 with e > o), 51739 cells: 0 wrong, 0 pairs with an exception

@@ -1,0 +1,1 @@
+u=3: 99 admissible v in (3,300]; (E<) holds or 4v+6 not a term in 0

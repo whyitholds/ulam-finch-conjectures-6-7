@@ -1,0 +1,1 @@
+EXT u=5..41, v in (6u,600]: pairs=3551 failing=0

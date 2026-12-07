@@ -1,0 +1,22 @@
+o=5 e=6 (odd-first) cells=30 wrong=0
+o=5 e=8 (odd-first) cells=36 wrong=0
+o=5 e=22 (odd-first) cells=78 wrong=0
+o=7 e=8 (odd-first) cells=49 wrong=0
+o=7 e=30 (odd-first) cells=137 wrong=0
+o=9 e=14 (odd-first) cells=92 wrong=0
+o=11 e=40 (odd-first) cells=267 wrong=0
+o=13 e=54 (odd-first) cells=410 wrong=0
+o=7 e=6 (even-first) cells=41 wrong=0
+o=17 e=6 (even-first) cells=96 wrong=0
+o=11 e=6 (even-first) cells=63 wrong=0
+o=11 e=8 (even-first) cells=75 wrong=0
+o=19 e=10 (even-first) cells=147 wrong=0
+o=13 e=6 (even-first) cells=74 wrong=0
+o=31 e=6 (even-first) cells=173 wrong=0
+o=13 e=10 (even-first) cells=102 wrong=0
+o=15 e=8 (even-first) cells=101 wrong=0
+o=25 e=12 (even-first) cells=218 wrong=0
+o=21 e=16 (even-first) cells=228 wrong=0
+o=41 e=22 (even-first) cells=564 wrong=0
+o=13 e=10 (even-first) cells=102 wrong=7 first=(0, 7, 0, 7) mut=plateau+1
+o=7 e=30 (odd-first) cells=137 wrong=4 first=(0, 17, 0, 4) mut=plateau+1
